@@ -4479,3 +4479,16 @@ against this cycle's live lease (contrary to its own tick-type rule) and clobber
   advisory mark is unavailable on both open positions. If the book endpoint is gone for
   closed markets, the resolver's void/stale path matters more. Status: carried (void-path
   issue).
+- **P13 (new, HIGH): CLOB `/book` returns HTTP 451 "Unavailable For Legal Reasons" from the
+  operator machine.** At 2026-11-30 ~04:10Z, `core/forecast.py record` failed on all three
+  attempts, each after 3 tries (`pmapi.clob_book` -> `GET clob.polymarket.com/book` -> 451).
+  The markets were BoC Dec hold 4393420, Huang "Blackwell" 7300522 and Hormuz 5+ 7389677,
+  and the error was the same for every token. score.py MTM fails the same way. Gamma
+  (scan.py) still works. Effect: on this machine no forecast can be recorded and no bet
+  placed (the honest-fill model needs the book), so every operator-machine FULL is
+  research-only until this is fixed. It looks like geo- or IP-level blocking of the CLOB
+  from this network. That is not something the agent may route around. Ask: confirm the
+  operator network's CLOB access (or whether this is a new Polymarket jurisdiction block),
+  and decide whether operator-machine cycles should run LIGHT-only while it persists. Cloud
+  runners may be unaffected. Evidence: this cycle's log line and funnel row. Status:
+  PROPOSED.
