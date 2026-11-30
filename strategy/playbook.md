@@ -8388,3 +8388,21 @@ with the one-liner in journal/retros/DEEP-2026-10-21.md.
   2 measured ratios, own p stays within 0.05 of the mid. Evidence: Oct18-20 snapshots assumed
   18-25%/day and centred 57-59.7M; measured adds (6.4/5.25/4.9/~5.1M per day) decayed
   ~10-15%/day and the week closed above 60M (8 off-mid rows, mean dBrier ~+0.18).
+
+## 2026-11-30 03:50Z: 38-day backlog settled (RETRO-20261130-0350)
+
+- **Canada flash->first-print table, 16 points.** Aug 2026: flash +0.2, print 0.0 (error
+  -0.2). Errors May25-Aug26: 0 x4, +0.1 x6, -0.1 x2, +0.2 x1, -0.2 x2, -0.3 x1 (mean ~+0.006,
+  sd ~0.14). Method record: Jul won +$3.77, Aug lost -$5.00 (`bd34af424580`, own P(Yes) 0.24
+  vs 0.37). The method stands, n=2, and the Aug loss is within its own stated tail. Use the
+  16-point table from now on; the Sep flash was -0.1.
+- **Say-the-word No side: correlated-term guard.** If the same speaker said the term at their
+  previous rally/appearance in the series, a No bet on that term needs edge >= 0.08 (not
+  min_edge), and the base rate must include that latest Yes. Evidence: Russia/Ukraine No bets
+  `a55d46b9f373` (Iowa) and `d159734b4051` (Fort Myers) both lost on consecutive nights.
+  These were the first two bets in the "market Yes >= 0.5" strong cell (DEEP-2026-10-22)
+  after it was named, 0/2, -$10. The series is 6/9, with the last three Yes. This is a bet
+  gate, not an estimation rule: recorded probabilities are unchanged. Say-the-word bets
+  overall: n=21, -$33.28, dBrier +0.022. No side 7W/3L, +$2.27.
+- **Veto tool totals.** OVV 288 rows, CF +$176.42. WSV 136 rows, CF about -$45.3. No
+  boundary change, and both carve-out bars are unmet.

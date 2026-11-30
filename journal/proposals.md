@@ -4461,3 +4461,21 @@ against this cycle's live lease (contrary to its own tick-type rule) and clobber
 - **P9, P8, P4, P7, subclass auto-tagger, P1, P2, P3(a): Status: unchanged (PROPOSED).**
 - **Andersson `e746d7e1ba99`:** still open past its end date (mark +$0.60), on the known
   void-path issue. Unchanged.
+
+## 2026-11-30 03:50Z (FULL, operator) - P12 runner heartbeat
+
+- **P12 (new, HIGH): no runner cycled for 38 days.** `journal/cycles.log` and `git log` show
+  the last cycle at 2026-10-23 04:12Z (cloud). The next was this one, 2026-11-30 03:50Z
+  (operator). In between, 3 bets and 154 forecasts settled with nobody watching. Same-day
+  grading duties, watch-item re-checks (Brazil runoff night, BC count, the CBR decision) and
+  open-position monitoring all lapsed. The agent cannot detect this from inside: a cycle only
+  runs when a runner starts it. Ask: an operator-side heartbeat that alerts when the newest
+  `cycle:` commit on `origin/main` is more than 6h old, for example in CI on a schedule or in
+  the cloud routine itself. Also confirm whether the cloud routine is still scheduled. Every
+  tick since 10-23 is missing, both cloud and operator.
+  Evidence: RETRO-20261130-0350. Status: PROPOSED.
+- **Andersson `e746d7e1ba99`: still OPEN 78 days past its 2026-09-13 end date.** score.py
+  MTM now fails on the CLOB book (`GET /book` error), for Parcl `3989eabf623a` too, so the
+  advisory mark is unavailable on both open positions. If the book endpoint is gone for
+  closed markets, the resolver's void/stale path matters more. Status: carried (void-path
+  issue).
